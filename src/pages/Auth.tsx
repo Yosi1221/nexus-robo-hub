@@ -7,8 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Cpu } from "lucide-react";
 import { Link } from "react-router-dom";
+import arcLogo from "@/assets/arc-logo.png";
 
 export default function Auth() {
   const navigate = useNavigate();
@@ -75,13 +75,11 @@ export default function Auth() {
 
       <Card className="w-full max-w-md relative z-10 bg-card/80 backdrop-blur border-primary/30">
         <CardHeader className="text-center">
-          <Link to="/" className="flex items-center justify-center gap-2 mb-4 group">
-            <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-              <Cpu className="h-8 w-8 text-primary" />
-            </div>
+          <Link to="/" className="flex items-center justify-center gap-3 mb-4 group">
+            <img src={arcLogo} alt="ARC Logo" className="h-12 w-12" />
           </Link>
           <CardTitle className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Welcome to RoboClub
+            Alpha Robotics Club
           </CardTitle>
           <CardDescription>Sign in or create an account to get started</CardDescription>
         </CardHeader>

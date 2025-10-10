@@ -15,9 +15,10 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, FolderKanban, Megaphone, Users, LogOut, Cpu } from "lucide-react";
+import { LayoutDashboard, FolderKanban, Megaphone, Users, LogOut, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import type { User } from "@supabase/supabase-js";
+import arcLogo from "@/assets/arc-logo.png";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -73,6 +74,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
     { title: "Projects", url: "/dashboard/projects", icon: FolderKanban },
     { title: "Announcements", url: "/dashboard/announcements", icon: Megaphone },
+    { title: "AI Assistant", url: "/dashboard/ai-chat", icon: MessageCircle },
   ];
 
   const adminItems = [
@@ -83,12 +85,10 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-background">
         <Sidebar className="border-r border-border">
-          <div className="p-4 border-b border-border flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-primary/10">
-              <Cpu className="h-6 w-6 text-primary" />
-            </div>
+          <div className="p-4 border-b border-border flex items-center gap-3">
+            <img src={arcLogo} alt="ARC Logo" className="h-8 w-8" />
             <span className="font-bold text-lg bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              RoboClub
+              ARC
             </span>
           </div>
 

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Navbar } from "@/components/Navbar";
-import { Cpu, Users, Rocket, Zap } from "lucide-react";
+import { Cpu, Users, Rocket, Zap, Mail, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import heroImage from "@/assets/hero-robot.jpg";
 
 export default function Landing() {
@@ -20,14 +20,15 @@ export default function Landing() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8">
               <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
-                Build The{" "}
+                Join{" "}
                 <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-pulse">
-                  Future
-                </span>{" "}
-                of Robotics
+                  ARC
+                </span>
+                <br />
+                Alpha Robotics Club
               </h1>
               <p className="text-xl text-muted-foreground">
-                Join a community of innovators pushing the boundaries of robotics technology. 
+                We're a community of innovators pushing the boundaries of robotics technology. 
                 Collaborate on cutting-edge projects and shape tomorrow's automation.
               </p>
               <div className="flex gap-4">
@@ -60,7 +61,7 @@ export default function Landing() {
       <section className="py-20 relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Why Join RoboClub?</h2>
+            <h2 className="text-4xl font-bold mb-4">Why Join ARC?</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Everything you need to excel in robotics engineering and innovation
             </p>
@@ -138,10 +139,72 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Contact & Social Section */}
+      <section className="py-20 relative bg-card/30">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold mb-4">Get In Touch</h2>
+            <p className="text-xl text-muted-foreground">Connect with us and stay updated</p>
+          </div>
+
+          <div className="max-w-3xl mx-auto">
+            <Card className="bg-card/80 backdrop-blur border-primary/20">
+              <CardContent className="p-8">
+                <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-8">
+                  <a
+                    href="mailto:teamapla492@gmail.com"
+                    className="flex items-center gap-3 text-lg hover:text-primary transition-colors group"
+                  >
+                    <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
+                      <Mail className="h-6 w-6 text-primary" />
+                    </div>
+                    <span>teamapla492@gmail.com</span>
+                  </a>
+                </div>
+
+                <div className="border-t border-border pt-8">
+                  <h3 className="text-xl font-semibold text-center mb-6">Follow Us</h3>
+                  <div className="flex items-center justify-center gap-6">
+                    <a
+                      href="#"
+                      className="p-3 bg-primary/10 rounded-lg hover:bg-primary/20 transition-all hover:scale-110"
+                      aria-label="Facebook"
+                    >
+                      <Facebook className="h-6 w-6 text-primary" />
+                    </a>
+                    <a
+                      href="#"
+                      className="p-3 bg-accent/10 rounded-lg hover:bg-accent/20 transition-all hover:scale-110"
+                      aria-label="Instagram"
+                    >
+                      <Instagram className="h-6 w-6 text-accent" />
+                    </a>
+                    <a
+                      href="#"
+                      className="p-3 bg-primary/10 rounded-lg hover:bg-primary/20 transition-all hover:scale-110"
+                      aria-label="LinkedIn"
+                    >
+                      <Linkedin className="h-6 w-6 text-primary" />
+                    </a>
+                    <a
+                      href="#"
+                      className="p-3 bg-accent/10 rounded-lg hover:bg-accent/20 transition-all hover:scale-110"
+                      aria-label="YouTube"
+                    >
+                      <Youtube className="h-6 w-6 text-accent" />
+                    </a>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="py-12 border-t border-border">
         <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <p>&copy; 2025 RoboClub. Building the future, one robot at a time.</p>
+          <p>&copy; 2025 Alpha Robotics Club (ARC). Building the future, one robot at a time.</p>
         </div>
       </footer>
     </div>
