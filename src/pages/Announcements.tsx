@@ -10,7 +10,7 @@ interface Announcement {
   title: string;
   content: string;
   created_at: string;
-  profiles: {
+  public_profiles: {
     full_name: string;
   } | null;
 }
@@ -47,7 +47,7 @@ export default function Announcements() {
       .from("announcements")
       .select(`
         *,
-        profiles(full_name)
+        public_profiles(full_name)
       `)
       .order("created_at", { ascending: false });
 
@@ -80,7 +80,7 @@ export default function Announcements() {
                   <div className="flex-1">
                     <CardTitle className="text-xl mb-2">{announcement.title}</CardTitle>
                     <CardDescription>
-                      By {announcement.profiles?.full_name || "Admin"} •{" "}
+                      By {announcement.public_profiles?.full_name || "Admin"} •{" "}
                       {format(new Date(announcement.created_at), "MMM d, yyyy 'at' h:mm a")}
                     </CardDescription>
                   </div>
