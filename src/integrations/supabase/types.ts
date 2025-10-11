@@ -143,31 +143,46 @@ export type Database = {
       }
       projects: {
         Row: {
+          approval_status: string | null
           created_at: string
           deadline: string | null
           description: string
+          files: Json | null
           id: string
           leader_id: string | null
+          preview_image: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           status: Database["public"]["Enums"]["project_status"]
           title: string
           updated_at: string
         }
         Insert: {
+          approval_status?: string | null
           created_at?: string
           deadline?: string | null
           description: string
+          files?: Json | null
           id?: string
           leader_id?: string | null
+          preview_image?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           status?: Database["public"]["Enums"]["project_status"]
           title: string
           updated_at?: string
         }
         Update: {
+          approval_status?: string | null
           created_at?: string
           deadline?: string | null
           description?: string
+          files?: Json | null
           id?: string
           leader_id?: string | null
+          preview_image?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           status?: Database["public"]["Enums"]["project_status"]
           title?: string
           updated_at?: string
@@ -188,6 +203,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_roles: {
+        Row: {
+          assigned_at: string | null
+          assigned_by: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          assigned_at?: string | null
+          assigned_by?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          assigned_at?: string | null
+          assigned_by?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
       }
     }
     Views: {
@@ -226,9 +265,20 @@ export type Database = {
       }
     }
     Functions: {
-      [_ in never]: never
+      get_user_role: {
+        Args: { _user_id: string }
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
+      app_role: "admin" | "member" | "guest"
       project_status: "planning" | "in_progress" | "completed" | "on_hold"
       user_role: "admin" | "member" | "guest"
     }
@@ -358,6 +408,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      app_role: ["admin", "member", "guest"],
       project_status: ["planning", "in_progress", "completed", "on_hold"],
       user_role: ["admin", "member", "guest"],
     },

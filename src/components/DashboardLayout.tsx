@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { useUserRole } from "@/hooks/useUserRole";
 import {
   Sidebar,
   SidebarContent,
@@ -15,7 +16,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, FolderKanban, Megaphone, Users, LogOut, MessageCircle } from "lucide-react";
+import { LayoutDashboard, FolderKanban, Megaphone, Users, LogOut, MessageCircle, Shield } from "lucide-react";
 import { toast } from "sonner";
 import type { User } from "@supabase/supabase-js";
 import arcLogo from "@/assets/arc-logo.png";
@@ -27,7 +28,7 @@ interface DashboardLayoutProps {
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const { isAdmin } = useUserRole();
 
   useEffect(() => {
     // Check auth status
@@ -36,7 +37,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         navigate("/auth");
       } else {
         setUser(session.user);
-        checkUserRole(session.user.id);
       }
     });
 
@@ -45,24 +45,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         navigate("/auth");
       } else {
         setUser(session.user);
-        checkUserRole(session.user.id);
       }
     });
 
     return () => subscription.unsubscribe();
   }, [navigate]);
-
-  const checkUserRole = async (userId: string) => {
-    const { data } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", userId)
-      .single();
-
-    if (data?.role === "admin") {
-      setIsAdmin(true);
-    }
-  };
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -78,7 +65,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   ];
 
   const adminItems = [
-    { title: "Manage Members", url: "/dashboard/admin/members", icon: Users },
+    { title: "Admin Panel", url: "/dashboard/admin", icon: Shield },
   ];
 
   return (
