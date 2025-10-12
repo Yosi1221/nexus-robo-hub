@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, FolderKanban, Megaphone, Users, LogOut, MessageCircle, Shield } from "lucide-react";
+import { LayoutDashboard, FolderKanban, Megaphone, Users, LogOut, MessageCircle, Shield, CheckSquare, Award, Settings } from "lucide-react";
 import { toast } from "sonner";
 import type { User } from "@supabase/supabase-js";
 import arcLogo from "@/assets/arc-logo.png";
@@ -61,11 +61,15 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
     { title: "Projects", url: "/dashboard/projects", icon: FolderKanban },
     { title: "Announcements", url: "/dashboard/announcements", icon: Megaphone },
+    { title: "My Tasks", url: "/dashboard/tasks", icon: CheckSquare },
+    { title: "VEX Exam", url: "/dashboard/vex-application", icon: Award },
     { title: "AI Assistant", url: "/dashboard/ai-chat", icon: MessageCircle },
+    { title: "Settings", url: "/dashboard/settings", icon: Settings },
   ];
 
   const adminItems = [
     { title: "Admin Panel", url: "/dashboard/admin", icon: Shield },
+    { title: "Manage Tasks", url: "/dashboard/admin/tasks", icon: CheckSquare },
   ];
 
   return (
