@@ -28,6 +28,7 @@ interface Profile {
   full_name: string;
   email: string;
   avatar_url?: string;
+  suspended: boolean;
   created_at: string;
 }
 
@@ -161,16 +162,45 @@ export default function Admin() {
   };
 
   const handleAssignRole = async (userId: string, role: 'admin' | 'member') => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
     const { error } = await supabase
       .from('user_roles')
-      .insert({ user_id: userId, role })
-      .select()
-      .single();
+      .insert({ user_id: userId, role, assigned_by: user.id });
 
     if (error) {
       toast.error(`Failed to assign ${role} role`);
     } else {
       toast.success(`${role} role assigned successfully`);
+      fetchData();
+    }
+  };
+
+  const handleRemoveRole = async (userId: string) => {
+    const { error } = await supabase
+      .from('user_roles')
+      .delete()
+      .eq('user_id', userId);
+
+    if (error) {
+      toast.error("Failed to remove role");
+    } else {
+      toast.success("Role removed successfully");
+      fetchData();
+    }
+  };
+
+  const handleSuspendUser = async (userId: string, suspend: boolean) => {
+    const { error } = await supabase
+      .from('profiles')
+      .update({ suspended: suspend })
+      .eq('id', userId);
+
+    if (error) {
+      toast.error(`Failed to ${suspend ? 'suspend' : 'unsuspend'} user`);
+    } else {
+      toast.success(`User ${suspend ? 'suspended' : 'unsuspended'} successfully`);
       fetchData();
     }
   };
@@ -361,13 +391,14 @@ export default function Admin() {
               <CardContent>
                 <Table>
                   <TableHeader>
-                    <TableRow className="border-border/50">
-                      <TableHead className="font-semibold">Avatar</TableHead>
-                      <TableHead className="font-semibold">Name</TableHead>
-                      <TableHead className="font-semibold">Email</TableHead>
-                      <TableHead className="font-semibold">Role</TableHead>
-                      <TableHead className="font-semibold">Joined</TableHead>
-                      <TableHead className="text-right font-semibold">Actions</TableHead>
+                    <TableRow className="border-border/50 bg-muted/10">
+                      <TableHead className="font-semibold text-foreground">Avatar</TableHead>
+                      <TableHead className="font-semibold text-foreground">Name</TableHead>
+                      <TableHead className="font-semibold text-foreground">Email</TableHead>
+                      <TableHead className="font-semibold text-foreground">Role</TableHead>
+                      <TableHead className="font-semibold text-foreground">Status</TableHead>
+                      <TableHead className="font-semibold text-foreground">Joined</TableHead>
+                      <TableHead className="text-right font-semibold text-foreground">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -379,57 +410,99 @@ export default function Admin() {
                       </TableRow>
                     ) : (
                       members.map((member) => (
-                        <TableRow key={member.id} className="border-border/50 hover:bg-muted/5 transition-colors">
+                        <TableRow 
+                          key={member.id} 
+                          className={`border-border/50 hover:bg-muted/10 transition-all duration-200 animate-fade-in ${
+                            member.suspended ? 'opacity-60' : ''
+                          }`}
+                        >
                           <TableCell>
                             <div className="flex items-center justify-center">
                               {member.avatar_url ? (
                                 <img 
                                   src={member.avatar_url} 
                                   alt={member.full_name}
-                                  className="h-10 w-10 rounded-full object-cover border-2 border-primary/20"
+                                  className="h-10 w-10 rounded-full object-cover border-2 border-primary/30 hover:border-primary/60 transition-all hover:scale-105"
                                 />
                               ) : (
-                                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/20">
-                                  <span className="text-sm font-semibold text-primary">
+                                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center border-2 border-primary/30 hover:border-primary/60 transition-all hover:scale-105">
+                                  <span className="text-sm font-bold text-primary">
                                     {member.full_name?.[0]?.toUpperCase() || 'U'}
                                   </span>
                                 </div>
                               )}
                             </div>
                           </TableCell>
-                          <TableCell className="font-medium">{member.full_name || 'Unknown'}</TableCell>
+                          <TableCell className="font-medium text-foreground">{member.full_name || 'Unknown'}</TableCell>
                           <TableCell className="text-muted-foreground">{member.email}</TableCell>
                           <TableCell>
                             <Badge 
                               variant={memberRoles[member.id] === 'admin' ? 'default' : 'secondary'}
-                              className="font-medium"
+                              className="font-medium animate-scale-in"
                             >
                               {memberRoles[member.id] || 'guest'}
+                            </Badge>
+                          </TableCell>
+                          <TableCell>
+                            <Badge 
+                              variant={member.suspended ? 'destructive' : 'outline'}
+                              className="font-medium animate-scale-in"
+                            >
+                              {member.suspended ? 'Suspended' : 'Active'}
                             </Badge>
                           </TableCell>
                           <TableCell className="text-muted-foreground">
                             {new Date(member.created_at).toLocaleDateString()}
                           </TableCell>
                           <TableCell className="text-right">
-                            <div className="flex justify-end gap-2">
+                            <div className="flex justify-end gap-2 flex-wrap">
                               {memberRoles[member.id] !== 'admin' && (
                                 <Button
                                   size="sm"
                                   variant="outline"
-                                  className="border-primary/30 hover:bg-primary/10"
+                                  className="border-primary/40 hover:bg-primary/20 hover:border-primary/60 transition-all hover:scale-105 animate-fade-in"
                                   onClick={() => handleAssignRole(member.id, 'admin')}
                                 >
-                                  Make Admin
+                                  Promote Admin
                                 </Button>
                               )}
                               {memberRoles[member.id] !== 'member' && memberRoles[member.id] !== 'admin' && (
                                 <Button
                                   size="sm"
                                   variant="outline"
-                                  className="border-accent/30 hover:bg-accent/10"
+                                  className="border-accent/40 hover:bg-accent/20 hover:border-accent/60 transition-all hover:scale-105 animate-fade-in"
                                   onClick={() => handleAssignRole(member.id, 'member')}
                                 >
                                   Make Member
+                                </Button>
+                              )}
+                              {memberRoles[member.id] && memberRoles[member.id] !== 'admin' && (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="border-orange-500/40 hover:bg-orange-500/20 hover:border-orange-500/60 transition-all hover:scale-105 animate-fade-in"
+                                  onClick={() => handleRemoveRole(member.id)}
+                                >
+                                  Remove Role
+                                </Button>
+                              )}
+                              {!member.suspended ? (
+                                <Button
+                                  size="sm"
+                                  variant="destructive"
+                                  className="transition-all hover:scale-105 animate-fade-in"
+                                  onClick={() => handleSuspendUser(member.id, true)}
+                                >
+                                  Suspend
+                                </Button>
+                              ) : (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="border-green-500/40 hover:bg-green-500/20 hover:border-green-500/60 transition-all hover:scale-105 animate-fade-in"
+                                  onClick={() => handleSuspendUser(member.id, false)}
+                                >
+                                  Unsuspend
                                 </Button>
                               )}
                             </div>

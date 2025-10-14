@@ -204,6 +204,30 @@ export type Database = {
           },
         ]
       }
+      user_preferences: {
+        Row: {
+          accent_color: string
+          notifications_enabled: boolean
+          theme_mode: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          accent_color?: string
+          notifications_enabled?: boolean
+          theme_mode?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          accent_color?: string
+          notifications_enabled?: boolean
+          theme_mode?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           assigned_at: string | null
