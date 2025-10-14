@@ -65,7 +65,7 @@ export default function Settings() {
     if (!user) return;
 
     const { data, error } = await supabase
-      .from("user_preferences")
+      .from("user_preferences" as any)
       .select("*")
       .eq("user_id", user.id)
       .maybeSingle();
@@ -73,7 +73,12 @@ export default function Settings() {
     if (error) {
       console.error(error);
     } else if (data) {
-      setPreferences(data);
+      const prefs = data as any;
+      setPreferences({
+        theme_mode: prefs.theme_mode || "dark",
+        accent_color: prefs.accent_color || "blue",
+        notifications_enabled: prefs.notifications_enabled ?? true,
+      });
     }
   };
 
@@ -146,7 +151,7 @@ export default function Settings() {
     if (!user) return;
 
     const { error } = await supabase
-      .from("user_preferences")
+      .from("user_preferences" as any)
       .upsert({
         user_id: user.id,
         theme_mode: preferences.theme_mode,

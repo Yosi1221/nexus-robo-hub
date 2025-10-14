@@ -27,6 +27,7 @@ interface Profile {
   id: string;
   full_name: string;
   email: string;
+  avatar_url?: string;
   created_at: string;
 }
 
@@ -52,6 +53,24 @@ export default function Admin() {
   useEffect(() => {
     if (isAdmin) {
       fetchData();
+      
+      // Subscribe to realtime updates
+      const channel = supabase
+        .channel('admin-updates')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => {
+          fetchData();
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'projects' }, () => {
+          fetchData();
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'user_roles' }, () => {
+          fetchData();
+        })
+        .subscribe();
+
+      return () => {
+        supabase.removeChannel(channel);
+      };
     }
   }, [isAdmin]);
 
@@ -342,45 +361,82 @@ export default function Admin() {
               <CardContent>
                 <Table>
                   <TableHeader>
-                    <TableRow>
-                      <TableHead>Name</TableHead>
-                      <TableHead>Email</TableHead>
-                      <TableHead>Role</TableHead>
-                      <TableHead>Joined</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
+                    <TableRow className="border-border/50">
+                      <TableHead className="font-semibold">Avatar</TableHead>
+                      <TableHead className="font-semibold">Name</TableHead>
+                      <TableHead className="font-semibold">Email</TableHead>
+                      <TableHead className="font-semibold">Role</TableHead>
+                      <TableHead className="font-semibold">Joined</TableHead>
+                      <TableHead className="text-right font-semibold">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {members.map((member) => (
-                      <TableRow key={member.id}>
-                        <TableCell className="font-medium">{member.full_name}</TableCell>
-                        <TableCell>{member.email}</TableCell>
-                        <TableCell>
-                          <Badge>{memberRoles[member.id] || 'guest'}</Badge>
-                        </TableCell>
-                        <TableCell>{new Date(member.created_at).toLocaleDateString()}</TableCell>
-                        <TableCell className="text-right space-x-2">
-                          {memberRoles[member.id] !== 'admin' && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => handleAssignRole(member.id, 'admin')}
-                            >
-                              Make Admin
-                            </Button>
-                          )}
-                          {memberRoles[member.id] !== 'member' && memberRoles[member.id] !== 'admin' && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => handleAssignRole(member.id, 'member')}
-                            >
-                              Make Member
-                            </Button>
-                          )}
+                    {members.length === 0 ? (
+                      <TableRow>
+                        <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
+                          No members found
                         </TableCell>
                       </TableRow>
-                    ))}
+                    ) : (
+                      members.map((member) => (
+                        <TableRow key={member.id} className="border-border/50 hover:bg-muted/5 transition-colors">
+                          <TableCell>
+                            <div className="flex items-center justify-center">
+                              {member.avatar_url ? (
+                                <img 
+                                  src={member.avatar_url} 
+                                  alt={member.full_name}
+                                  className="h-10 w-10 rounded-full object-cover border-2 border-primary/20"
+                                />
+                              ) : (
+                                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/20">
+                                  <span className="text-sm font-semibold text-primary">
+                                    {member.full_name?.[0]?.toUpperCase() || 'U'}
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          </TableCell>
+                          <TableCell className="font-medium">{member.full_name || 'Unknown'}</TableCell>
+                          <TableCell className="text-muted-foreground">{member.email}</TableCell>
+                          <TableCell>
+                            <Badge 
+                              variant={memberRoles[member.id] === 'admin' ? 'default' : 'secondary'}
+                              className="font-medium"
+                            >
+                              {memberRoles[member.id] || 'guest'}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="text-muted-foreground">
+                            {new Date(member.created_at).toLocaleDateString()}
+                          </TableCell>
+                          <TableCell className="text-right">
+                            <div className="flex justify-end gap-2">
+                              {memberRoles[member.id] !== 'admin' && (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="border-primary/30 hover:bg-primary/10"
+                                  onClick={() => handleAssignRole(member.id, 'admin')}
+                                >
+                                  Make Admin
+                                </Button>
+                              )}
+                              {memberRoles[member.id] !== 'member' && memberRoles[member.id] !== 'admin' && (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="border-accent/30 hover:bg-accent/10"
+                                  onClick={() => handleAssignRole(member.id, 'member')}
+                                >
+                                  Make Member
+                                </Button>
+                              )}
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))
+                    )}
                   </TableBody>
                 </Table>
               </CardContent>
