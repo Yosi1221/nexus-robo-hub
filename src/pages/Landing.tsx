@@ -18,8 +18,8 @@ export default function Landing() {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
+            <div className="space-y-6 md:space-y-8">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold leading-tight">
                 Join{" "}
                 <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-pulse">
                   ARC
@@ -27,30 +27,30 @@ export default function Landing() {
                 <br />
                 Alpha Robotics Club
               </h1>
-              <p className="text-xl text-muted-foreground">
+              <p className="text-base sm:text-lg md:text-xl text-muted-foreground">
                 We're a community of innovators pushing the boundaries of robotics technology. 
                 Collaborate on cutting-edge projects and shape tomorrow's automation.
               </p>
-              <div className="flex gap-4">
-                <Link to="/auth">
-                  <Button size="lg" className="bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity text-lg">
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link to="/auth" className="w-full sm:w-auto">
+                  <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity text-base md:text-lg">
                     Join Now
                   </Button>
                 </Link>
-                <Link to="/auth">
-                  <Button size="lg" variant="outline" className="text-lg border-primary/50 hover:bg-primary/10">
+                <Link to="/auth" className="w-full sm:w-auto">
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto text-base md:text-lg border-primary/50 hover:bg-primary/10">
                     Learn More
                   </Button>
                 </Link>
               </div>
             </div>
             
-            <div className="relative">
+            <div className="relative mt-8 lg:mt-0">
               <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 blur-3xl" />
               <img 
                 src={heroImage} 
                 alt="Advanced robotics technology" 
-                className="relative rounded-2xl shadow-2xl border border-primary/20"
+                className="relative rounded-2xl shadow-2xl border border-primary/20 w-full"
               />
             </div>
           </div>
@@ -60,9 +60,9 @@ export default function Landing() {
       {/* Features Section */}
       <section className="py-20 relative">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Why Join ARC?</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Join ARC?</h2>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
               Everything you need to excel in robotics engineering and innovation
             </p>
           </div>
@@ -124,13 +124,13 @@ export default function Landing() {
         <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/10" />
         <div className="container mx-auto px-4 relative">
           <Card className="bg-card/80 backdrop-blur border-primary/30 shadow-xl">
-            <CardContent className="p-12 text-center">
-              <h2 className="text-4xl font-bold mb-4">Ready to Start Building?</h2>
-              <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            <CardContent className="p-6 md:p-12 text-center">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">Ready to Start Building?</h2>
+              <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 md:mb-8 max-w-2xl mx-auto px-4">
                 Join hundreds of innovators already shaping the future of robotics
               </p>
-              <Link to="/auth">
-                <Button size="lg" className="bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity text-lg">
+              <Link to="/auth" className="inline-block w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity text-base md:text-lg">
                   Create Your Account
                 </Button>
               </Link>
@@ -143,55 +143,55 @@ export default function Landing() {
       <section className="py-20 relative bg-card/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">Get In Touch</h2>
-            <p className="text-xl text-muted-foreground">Connect with us and stay updated</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
+            <p className="text-lg md:text-xl text-muted-foreground">Connect with us and stay updated</p>
           </div>
 
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-3xl mx-auto px-4">
             <Card className="bg-card/80 backdrop-blur border-primary/20">
-              <CardContent className="p-8">
+              <CardContent className="p-6 md:p-8">
                 <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-8">
                   <a
                     href="mailto:teamapla492@gmail.com"
-                    className="flex items-center gap-3 text-lg hover:text-primary transition-colors group"
+                    className="flex items-center gap-3 text-sm md:text-lg hover:text-primary transition-colors group break-all"
                   >
-                    <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
-                      <Mail className="h-6 w-6 text-primary" />
+                    <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors shrink-0">
+                      <Mail className="h-5 w-5 md:h-6 md:w-6 text-primary" />
                     </div>
-                    <span>teamapla492@gmail.com</span>
+                    <span className="break-all">teamapla492@gmail.com</span>
                   </a>
                 </div>
 
                 <div className="border-t border-border pt-8">
-                  <h3 className="text-xl font-semibold text-center mb-6">Follow Us</h3>
-                  <div className="flex items-center justify-center gap-6">
+                  <h3 className="text-lg md:text-xl font-semibold text-center mb-6">Follow Us</h3>
+                  <div className="flex items-center justify-center gap-4 md:gap-6">
                     <a
                       href="#"
-                      className="p-3 bg-primary/10 rounded-lg hover:bg-primary/20 transition-all hover:scale-110"
+                      className="p-2 md:p-3 bg-primary/10 rounded-lg hover:bg-primary/20 transition-all hover:scale-110"
                       aria-label="Facebook"
                     >
-                      <Facebook className="h-6 w-6 text-primary" />
+                      <Facebook className="h-5 w-5 md:h-6 md:w-6 text-primary" />
                     </a>
                     <a
                       href="#"
-                      className="p-3 bg-accent/10 rounded-lg hover:bg-accent/20 transition-all hover:scale-110"
+                      className="p-2 md:p-3 bg-accent/10 rounded-lg hover:bg-accent/20 transition-all hover:scale-110"
                       aria-label="Instagram"
                     >
-                      <Instagram className="h-6 w-6 text-accent" />
+                      <Instagram className="h-5 w-5 md:h-6 md:w-6 text-accent" />
                     </a>
                     <a
                       href="#"
-                      className="p-3 bg-primary/10 rounded-lg hover:bg-primary/20 transition-all hover:scale-110"
+                      className="p-2 md:p-3 bg-primary/10 rounded-lg hover:bg-primary/20 transition-all hover:scale-110"
                       aria-label="LinkedIn"
                     >
-                      <Linkedin className="h-6 w-6 text-primary" />
+                      <Linkedin className="h-5 w-5 md:h-6 md:w-6 text-primary" />
                     </a>
                     <a
                       href="#"
-                      className="p-3 bg-accent/10 rounded-lg hover:bg-accent/20 transition-all hover:scale-110"
+                      className="p-2 md:p-3 bg-accent/10 rounded-lg hover:bg-accent/20 transition-all hover:scale-110"
                       aria-label="YouTube"
                     >
-                      <Youtube className="h-6 w-6 text-accent" />
+                      <Youtube className="h-5 w-5 md:h-6 md:w-6 text-accent" />
                     </a>
                   </div>
                 </div>

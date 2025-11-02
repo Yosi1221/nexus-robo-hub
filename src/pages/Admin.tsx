@@ -277,35 +277,35 @@ export default function Admin() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-fade-in">
-        <div className="flex items-center justify-between animate-slide-up">
+      <div className="space-y-4 md:space-y-6 animate-fade-in">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-slide-up">
           <div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-glow">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-glow">
               Admin Dashboard
             </h1>
-            <p className="text-muted-foreground mt-2">Manage ARC members, projects, and approvals</p>
+            <p className="text-sm md:text-base text-muted-foreground mt-2">Manage ARC members, projects, and approvals</p>
           </div>
           <Button 
             onClick={fetchData} 
             variant="outline" 
             size="sm"
             disabled={refreshing}
-            className="border-primary/40 hover:border-primary/60 hover:bg-primary/10 transition-all duration-300"
+            className="w-full sm:w-auto border-primary/40 hover:border-primary/60 hover:bg-primary/10 transition-all duration-300"
           >
-            <RefreshCw className={`h-4 w-4 mr-2 ${refreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-3 w-3 md:h-4 md:w-4 mr-2 ${refreshing ? 'animate-spin' : ''}`} />
             Refresh
           </Button>
         </div>
 
         {/* Stats Cards */}
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-3 md:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           <Card className="bg-gradient-to-br from-card/50 to-primary/5 backdrop-blur border-primary/30 hover:border-primary/60 transition-all duration-300 animate-scale-in hover:shadow-lg hover:shadow-primary/20">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Members</CardTitle>
-              <Users className="h-5 w-5 text-primary" />
+              <CardTitle className="text-xs md:text-sm font-medium">Total Members</CardTitle>
+              <Users className="h-4 w-4 md:h-5 md:w-5 text-primary" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              <div className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                 {stats.totalMembers}
               </div>
               <p className="text-xs text-muted-foreground mt-1">
@@ -316,11 +316,11 @@ export default function Admin() {
           
           <Card className="bg-gradient-to-br from-card/50 to-warning/5 backdrop-blur border-warning/30 hover:border-warning/60 transition-all duration-300 animate-scale-in hover:shadow-lg hover:shadow-warning/20" style={{ animationDelay: '100ms' }}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Pending Approvals</CardTitle>
-              <Clock className="h-5 w-5 text-warning" />
+              <CardTitle className="text-xs md:text-sm font-medium">Pending Approvals</CardTitle>
+              <Clock className="h-4 w-4 md:h-5 md:w-5 text-warning" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-warning">
+              <div className="text-2xl md:text-3xl font-bold text-warning">
                 {stats.pendingProjects}
               </div>
               <p className="text-xs text-muted-foreground mt-1">
@@ -331,11 +331,11 @@ export default function Admin() {
           
           <Card className="bg-gradient-to-br from-card/50 to-accent/5 backdrop-blur border-accent/30 hover:border-accent/60 transition-all duration-300 animate-scale-in hover:shadow-lg hover:shadow-accent/20" style={{ animationDelay: '200ms' }}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Active Projects</CardTitle>
-              <FolderKanban className="h-5 w-5 text-accent" />
+              <CardTitle className="text-xs md:text-sm font-medium sm:col-span-2 lg:col-span-1">Active Projects</CardTitle>
+              <FolderKanban className="h-4 w-4 md:h-5 md:w-5 text-accent" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+              <div className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
                 {stats.activeProjects}
               </div>
               <p className="text-xs text-muted-foreground mt-1">
@@ -439,61 +439,63 @@ export default function Admin() {
 
           <TabsContent value="members" className="space-y-4">
             <Card className="bg-card/50 backdrop-blur border-primary/20 animate-fade-in">
-              <CardHeader className="space-y-4">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <CardHeader className="space-y-3 md:space-y-4">
+                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <div>
-                    <CardTitle className="flex items-center gap-2">
-                      <Users className="h-5 w-5 text-primary" />
+                    <CardTitle className="flex items-center gap-2 text-base md:text-lg">
+                      <Users className="h-4 w-4 md:h-5 md:w-5 text-primary" />
                       Members
-                      <Badge variant="secondary" className="ml-2">{filteredMembers.length}</Badge>
+                      <Badge variant="secondary" className="ml-2 text-xs">{filteredMembers.length}</Badge>
                     </CardTitle>
-                    <CardDescription>Manage member roles and permissions</CardDescription>
+                    <CardDescription className="text-xs md:text-sm">Manage member roles and permissions</CardDescription>
                   </div>
                   <Button 
                     onClick={exportMembers} 
                     variant="outline" 
                     size="sm"
-                    className="border-primary/40 hover:border-primary/60 hover:bg-primary/10 transition-all duration-300"
+                    className="w-full md:w-auto border-primary/40 hover:border-primary/60 hover:bg-primary/10 transition-all duration-300 text-xs md:text-sm"
                   >
-                    <Download className="h-4 w-4 mr-2" />
+                    <Download className="h-3 w-3 md:h-4 md:w-4 mr-2" />
                     Export Excel
                   </Button>
                 </div>
 
                 {/* Filters */}
-                <div className="flex flex-col md:flex-row gap-3">
-                  <div className="relative flex-1">
+                <div className="flex flex-col gap-3">
+                  <div className="relative w-full">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       placeholder="Search by name or email..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="pl-10 border-primary/20 focus:border-primary/60 transition-colors"
+                      className="pl-10 border-primary/20 focus:border-primary/60 transition-colors w-full"
                     />
                   </div>
-                  <Select value={roleFilter} onValueChange={setRoleFilter}>
-                    <SelectTrigger className="w-full md:w-[180px] border-primary/20 focus:border-primary/60">
-                      <Filter className="h-4 w-4 mr-2" />
-                      <SelectValue placeholder="Filter by role" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All Roles</SelectItem>
-                      <SelectItem value="admin">Admin</SelectItem>
-                      <SelectItem value="member">Member</SelectItem>
-                      <SelectItem value="guest">Guest</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <Select value={statusFilter} onValueChange={setStatusFilter}>
-                    <SelectTrigger className="w-full md:w-[180px] border-primary/20 focus:border-primary/60">
-                      <Filter className="h-4 w-4 mr-2" />
-                      <SelectValue placeholder="Filter by status" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All Status</SelectItem>
-                      <SelectItem value="active">Active</SelectItem>
-                      <SelectItem value="suspended">Suspended</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Select value={roleFilter} onValueChange={setRoleFilter}>
+                      <SelectTrigger className="w-full sm:flex-1 border-primary/20 focus:border-primary/60">
+                        <Filter className="h-4 w-4 mr-2" />
+                        <SelectValue placeholder="Filter by role" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Roles</SelectItem>
+                        <SelectItem value="admin">Admin</SelectItem>
+                        <SelectItem value="member">Member</SelectItem>
+                        <SelectItem value="guest">Guest</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <Select value={statusFilter} onValueChange={setStatusFilter}>
+                      <SelectTrigger className="w-full sm:flex-1 border-primary/20 focus:border-primary/60">
+                        <Filter className="h-4 w-4 mr-2" />
+                        <SelectValue placeholder="Filter by status" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Status</SelectItem>
+                        <SelectItem value="active">Active</SelectItem>
+                        <SelectItem value="suspended">Suspended</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
               </CardHeader>
               <CardContent>

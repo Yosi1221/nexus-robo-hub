@@ -73,9 +73,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-background">
         <Sidebar className="border-r border-border">
-          <div className="p-4 border-b border-border flex items-center gap-3">
-            <img src={arcLogo} alt="ARC Logo" className="h-8 w-8" />
-            <span className="font-bold text-lg bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+          <div className="p-3 md:p-4 border-b border-border flex items-center gap-2 md:gap-3">
+            <img src={arcLogo} alt="ARC Logo" className="h-6 w-6 md:h-8 md:w-8" />
+            <span className="font-bold text-base md:text-lg bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
               ARC
             </span>
           </div>
@@ -135,11 +135,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             )}
           </SidebarContent>
 
-          <div className="mt-auto p-4 border-t border-border">
+          <div className="mt-auto p-3 md:p-4 border-t border-border">
             <Button
               onClick={handleLogout}
               variant="outline"
-              className="w-full justify-start"
+              className="w-full justify-start text-sm md:text-base"
             >
               <LogOut className="h-4 w-4 mr-2" />
               Logout
@@ -148,15 +148,15 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         </Sidebar>
 
         <div className="flex-1 flex flex-col">
-          <header className="h-16 border-b border-border flex items-center px-4 bg-card/50 backdrop-blur">
-            <SidebarTrigger className="mr-4" />
+          <header className="h-14 md:h-16 border-b border-border flex items-center px-3 md:px-4 bg-card/50 backdrop-blur">
+            <SidebarTrigger className="mr-2 md:mr-4" />
             <div className="flex-1" />
-            <div className="text-sm text-muted-foreground">
+            <div className="text-xs md:text-sm text-muted-foreground truncate max-w-[150px] md:max-w-none">
               {user?.email}
             </div>
           </header>
 
-          <main className="flex-1 p-6">
+          <main className="flex-1 p-4 md:p-6 overflow-x-hidden">
             {children}
           </main>
         </div>

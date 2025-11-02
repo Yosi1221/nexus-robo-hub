@@ -210,41 +210,41 @@ export default function Settings() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 max-w-4xl animate-fade-in">
+      <div className="space-y-4 md:space-y-6 max-w-4xl mx-auto animate-fade-in">
         <div className="animate-slide-up">
-          <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
             Settings
           </h1>
-          <p className="text-muted-foreground mt-2">Manage your profile and preferences</p>
+          <p className="text-sm md:text-base text-muted-foreground mt-2">Manage your profile and preferences</p>
         </div>
 
         <Card className="border-primary/20 hover:border-primary/40 transition-all duration-300 animate-scale-in">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <User className="h-5 w-5 text-primary" />
-              <CardTitle>Profile</CardTitle>
+              <User className="h-4 w-4 md:h-5 md:w-5 text-primary" />
+              <CardTitle className="text-lg md:text-xl">Profile</CardTitle>
             </div>
-            <CardDescription>Update your profile information</CardDescription>
+            <CardDescription className="text-sm">Update your profile information</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="flex items-center gap-6">
+          <CardContent className="space-y-4 md:space-y-6">
+            <div className="flex flex-col sm:flex-row items-center gap-4 md:gap-6">
               <div className="relative group">
-                <Avatar className="h-24 w-24 ring-2 ring-primary/20 group-hover:ring-primary/60 transition-all duration-300">
+                <Avatar className="h-20 w-20 md:h-24 md:w-24 ring-2 ring-primary/20 group-hover:ring-primary/60 transition-all duration-300">
                   <AvatarImage src={profile.avatar_url} className="object-cover" />
-                  <AvatarFallback className="bg-gradient-to-br from-primary/20 to-accent/20 text-2xl font-bold">
+                  <AvatarFallback className="bg-gradient-to-br from-primary/20 to-accent/20 text-xl md:text-2xl font-bold">
                     {profile.full_name?.[0]?.toUpperCase() || 'U'}
                   </AvatarFallback>
                 </Avatar>
                 {uploading && (
                   <div className="absolute inset-0 flex items-center justify-center bg-background/80 rounded-full">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                    <div className="animate-spin rounded-full h-6 w-6 md:h-8 md:w-8 border-b-2 border-primary"></div>
                   </div>
                 )}
               </div>
-              <div className="flex-1">
+              <div className="flex-1 text-center sm:text-left">
                 <Label htmlFor="avatar" className="cursor-pointer">
-                  <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-lg hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-primary/50">
-                    <Upload className="h-4 w-4" />
+                  <div className="inline-flex items-center gap-2 px-4 md:px-6 py-2 md:py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-lg hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-primary/50 text-sm md:text-base">
+                    <Upload className="h-3 w-3 md:h-4 md:w-4" />
                     {uploading ? 'Uploading...' : 'Upload Avatar'}
                   </div>
                   <Input
@@ -294,7 +294,7 @@ export default function Settings() {
 
             <Button 
               onClick={handleProfileUpdate}
-              className="bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-primary/50"
+              className="w-full sm:w-auto bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-primary/50 text-sm md:text-base"
             >
               Save Profile
             </Button>
@@ -304,10 +304,10 @@ export default function Settings() {
         <Card className="border-accent/20 hover:border-accent/40 transition-all duration-300 animate-scale-in"  style={{ animationDelay: '100ms' }}>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Palette className="h-5 w-5 text-accent" />
-              <CardTitle>Theme</CardTitle>
+              <Palette className="h-4 w-4 md:h-5 md:w-5 text-accent" />
+              <CardTitle className="text-lg md:text-xl">Theme</CardTitle>
             </div>
-            <CardDescription>Customize your interface appearance</CardDescription>
+            <CardDescription className="text-sm">Customize your interface appearance</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="flex items-center justify-between">
@@ -346,7 +346,7 @@ export default function Settings() {
 
             <Button 
               onClick={handlePreferencesUpdate}
-              className="bg-gradient-to-r from-accent to-primary hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-accent/50"
+              className="w-full sm:w-auto bg-gradient-to-r from-accent to-primary hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-accent/50 text-sm md:text-base"
             >
               Save Theme
             </Button>
@@ -356,10 +356,10 @@ export default function Settings() {
         <Card className="border-primary/20 hover:border-primary/40 transition-all duration-300 animate-scale-in" style={{ animationDelay: '200ms' }}>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Bell className="h-5 w-5 text-primary" />
-              <CardTitle>Notifications</CardTitle>
+              <Bell className="h-4 w-4 md:h-5 md:w-5 text-primary" />
+              <CardTitle className="text-lg md:text-xl">Notifications</CardTitle>
             </div>
-            <CardDescription>Manage notification preferences</CardDescription>
+            <CardDescription className="text-sm">Manage notification preferences</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between">
