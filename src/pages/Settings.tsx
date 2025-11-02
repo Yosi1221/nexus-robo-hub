@@ -85,43 +85,68 @@ export default function Settings() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+      toast.error("Please upload an image file");
+      return;
+    }
+
+    // Validate file size (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image size must be less than 5MB");
+      return;
+    }
+
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
 
     setUploading(true);
 
-    const fileExt = file.name.split('.').pop();
-    const filePath = `${user.id}/avatar.${fileExt}`;
+    try {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `avatar-${Date.now()}.${fileExt}`;
+      const filePath = `${user.id}/${fileName}`;
 
-    const { error: uploadError } = await supabase.storage
-      .from('avatars')
-      .upload(filePath, file, { upsert: true });
+      // Remove old avatar if exists
+      if (profile.avatar_url) {
+        const oldPath = profile.avatar_url.split('/').slice(-2).join('/');
+        await supabase.storage.from('avatars').remove([oldPath]);
+      }
 
-    if (uploadError) {
-      toast.error("Failed to upload avatar");
-      console.error(uploadError);
-      setUploading(false);
-      return;
-    }
+      // Upload new avatar
+      const { error: uploadError } = await supabase.storage
+        .from('avatars')
+        .upload(filePath, file, { 
+          cacheControl: '3600',
+          upsert: false 
+        });
 
-    const { data: { publicUrl } } = supabase.storage
-      .from('avatars')
-      .getPublicUrl(filePath);
+      if (uploadError) {
+        throw uploadError;
+      }
 
-    const { error: updateError } = await supabase
-      .from("profiles")
-      .update({ avatar_url: publicUrl })
-      .eq("id", user.id);
+      const { data: { publicUrl } } = supabase.storage
+        .from('avatars')
+        .getPublicUrl(filePath);
 
-    if (updateError) {
-      toast.error("Failed to update profile");
-      console.error(updateError);
-    } else {
+      // Update profile with new avatar URL
+      const { error: updateError } = await supabase
+        .from("profiles")
+        .update({ avatar_url: publicUrl })
+        .eq("id", user.id);
+
+      if (updateError) {
+        throw updateError;
+      }
+
       setProfile({ ...profile, avatar_url: publicUrl });
-      toast.success("Avatar updated");
+      toast.success("Avatar updated successfully!");
+    } catch (error: any) {
+      console.error("Avatar upload error:", error);
+      toast.error(error.message || "Failed to upload avatar");
+    } finally {
+      setUploading(false);
     }
-
-    setUploading(false);
   };
 
   const handleProfileUpdate = async () => {
@@ -185,31 +210,40 @@ export default function Settings() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 max-w-4xl">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-          <p className="text-muted-foreground">Manage your profile and preferences</p>
+      <div className="space-y-6 max-w-4xl animate-fade-in">
+        <div className="animate-slide-up">
+          <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            Settings
+          </h1>
+          <p className="text-muted-foreground mt-2">Manage your profile and preferences</p>
         </div>
 
-        <Card>
+        <Card className="border-primary/20 hover:border-primary/40 transition-all duration-300 animate-scale-in">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <User className="h-5 w-5" />
+              <User className="h-5 w-5 text-primary" />
               <CardTitle>Profile</CardTitle>
             </div>
             <CardDescription>Update your profile information</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="flex items-center gap-6">
-              <Avatar className="h-24 w-24">
-                <AvatarImage src={profile.avatar_url} />
-                <AvatarFallback>
-                  {profile.full_name?.[0]?.toUpperCase() || 'U'}
-                </AvatarFallback>
-              </Avatar>
-              <div>
+              <div className="relative group">
+                <Avatar className="h-24 w-24 ring-2 ring-primary/20 group-hover:ring-primary/60 transition-all duration-300">
+                  <AvatarImage src={profile.avatar_url} className="object-cover" />
+                  <AvatarFallback className="bg-gradient-to-br from-primary/20 to-accent/20 text-2xl font-bold">
+                    {profile.full_name?.[0]?.toUpperCase() || 'U'}
+                  </AvatarFallback>
+                </Avatar>
+                {uploading && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-background/80 rounded-full">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                  </div>
+                )}
+              </div>
+              <div className="flex-1">
                 <Label htmlFor="avatar" className="cursor-pointer">
-                  <div className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90">
+                  <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-lg hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-primary/50">
                     <Upload className="h-4 w-4" />
                     {uploading ? 'Uploading...' : 'Upload Avatar'}
                   </div>
@@ -222,6 +256,9 @@ export default function Settings() {
                     disabled={uploading}
                   />
                 </Label>
+                <p className="text-xs text-muted-foreground mt-2">
+                  Max 5MB • JPG, PNG, GIF
+                </p>
               </div>
             </div>
 
@@ -255,14 +292,19 @@ export default function Settings() {
               />
             </div>
 
-            <Button onClick={handleProfileUpdate}>Save Profile</Button>
+            <Button 
+              onClick={handleProfileUpdate}
+              className="bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-primary/50"
+            >
+              Save Profile
+            </Button>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="border-accent/20 hover:border-accent/40 transition-all duration-300 animate-scale-in"  style={{ animationDelay: '100ms' }}>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Palette className="h-5 w-5" />
+              <Palette className="h-5 w-5 text-accent" />
               <CardTitle>Theme</CardTitle>
             </div>
             <CardDescription>Customize your interface appearance</CardDescription>
@@ -289,10 +331,10 @@ export default function Settings() {
                 {accentColors.map((color) => (
                   <button
                     key={color.name}
-                    className={`w-12 h-12 rounded-full ${color.color} ${
+                    className={`w-12 h-12 rounded-full ${color.color} transition-all duration-300 hover:scale-110 ${
                       preferences.accent_color === color.name
-                        ? 'ring-4 ring-offset-2 ring-offset-background ring-primary'
-                        : ''
+                        ? 'ring-4 ring-offset-2 ring-offset-background ring-primary animate-pulse-glow'
+                        : 'hover:ring-2 hover:ring-offset-2 hover:ring-offset-background hover:ring-muted'
                     }`}
                     onClick={() =>
                       setPreferences({ ...preferences, accent_color: color.name })
@@ -302,14 +344,19 @@ export default function Settings() {
               </div>
             </div>
 
-            <Button onClick={handlePreferencesUpdate}>Save Theme</Button>
+            <Button 
+              onClick={handlePreferencesUpdate}
+              className="bg-gradient-to-r from-accent to-primary hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-accent/50"
+            >
+              Save Theme
+            </Button>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="border-primary/20 hover:border-primary/40 transition-all duration-300 animate-scale-in" style={{ animationDelay: '200ms' }}>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Bell className="h-5 w-5" />
+              <Bell className="h-5 w-5 text-primary" />
               <CardTitle>Notifications</CardTitle>
             </div>
             <CardDescription>Manage notification preferences</CardDescription>

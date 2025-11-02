@@ -47,6 +47,12 @@ All colors MUST be HSL.
     --glow-accent: 187 92% 44%;
     --surface-dark: 222 47% 9%;
     --surface-light: 217 33% 15%;
+    
+    /* Success and warning colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
 
     --sidebar-background: 222 47% 9%;
     --sidebar-foreground: 210 40% 98%;
