@@ -8,36 +8,36 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Futuristic Robotics Theme - Deep Space Blue */
-    --background: 222 47% 7%;
-    --foreground: 210 40% 98%;
+    /* Light Robotics Theme - Clean White */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
 
-    --card: 217 33% 12%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
 
-    --popover: 217 33% 12%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
 
     /* Electric Blue Primary */
     --primary: 199 89% 48%;
     --primary-foreground: 0 0% 100%;
 
-    /* Cyber Blue Secondary */
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    /* Light Secondary */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 217 33% 15%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 20% 35%;
 
     /* Bright Cyan Accent */
     --accent: 187 92% 44%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217 33% 20%;
-    --input: 217 33% 17%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
     --ring: 199 89% 48%;
 
     --radius: 0.75rem;
@@ -45,8 +45,8 @@ All colors MUST be HSL.
     /* Custom robotics theme colors */
     --glow-primary: 199 89% 48%;
     --glow-accent: 187 92% 44%;
-    --surface-dark: 222 47% 9%;
-    --surface-light: 217 33% 15%;
+    --surface-dark: 0 0% 100%;
+    --surface-light: 210 40% 98%;
     
     /* Success and warning colors */
     --success: 142 76% 36%;
@@ -54,13 +54,13 @@ All colors MUST be HSL.
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
 
-    --sidebar-background: 222 47% 9%;
-    --sidebar-foreground: 210 40% 98%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
     --sidebar-primary: 199 89% 48%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 217 33% 15%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 20%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
     --sidebar-ring: 199 89% 48%;
   }
 }
