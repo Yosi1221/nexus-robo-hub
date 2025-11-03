@@ -5,22 +5,17 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import arcLogo from "@/assets/arc-logo.png";
 import { FaceAuthModal } from "@/components/FaceAuthModal";
-import { useFaceAuth } from "@/hooks/useFaceAuth";
 import { Scan } from "lucide-react";
 
 export default function Auth() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [showFaceAuth, setShowFaceAuth] = useState(false);
-  const [registerFaceOnSignup, setRegisterFaceOnSignup] = useState(false);
-  const [showFaceRegistration, setShowFaceRegistration] = useState(false);
-  const { videoRef, modelsLoaded, isDetecting, startCamera, stopCamera, registerFace } = useFaceAuth();
 
   const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -31,7 +26,7 @@ export default function Auth() {
     const password = formData.get("password") as string;
     const fullName = formData.get("fullName") as string;
 
-    const { data, error } = await supabase.auth.signUp({
+    const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -47,27 +42,8 @@ export default function Auth() {
     if (error) {
       toast.error(error.message);
     } else {
-      toast.success("Account created successfully!");
-      
-      // If user opted for face registration, show face registration modal
-      if (registerFaceOnSignup && data.user) {
-        setShowFaceRegistration(true);
-        await startCamera();
-      } else {
-        navigate("/dashboard");
-      }
-    }
-  };
-
-  const handleFaceRegistration = async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (user) {
-      const success = await registerFace(user.id);
-      if (success) {
-        stopCamera();
-        setShowFaceRegistration(false);
-        navigate("/dashboard");
-      }
+      toast.success("Account created! Redirecting to dashboard...");
+      navigate("/dashboard");
     }
   };
 
@@ -187,16 +163,6 @@ export default function Auth() {
                     className="bg-input"
                   />
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Checkbox
-                    id="register-face"
-                    checked={registerFaceOnSignup}
-                    onCheckedChange={(checked) => setRegisterFaceOnSignup(checked as boolean)}
-                  />
-                  <Label htmlFor="register-face" className="text-sm font-normal cursor-pointer">
-                    Register face recognition after signup
-                  </Label>
-                </div>
                 <Button
                   type="submit"
                   className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90"
@@ -230,55 +196,6 @@ export default function Auth() {
       </Card>
 
       <FaceAuthModal open={showFaceAuth} onOpenChange={setShowFaceAuth} />
-
-      {/* Face Registration Modal after signup */}
-      {showFaceRegistration && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
-          <Card className="w-full max-w-md">
-            <CardHeader>
-              <CardTitle>Register Your Face</CardTitle>
-              <CardDescription>
-                Position your face in the camera to complete registration
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="relative aspect-video bg-muted rounded-lg overflow-hidden">
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  playsInline
-                  muted
-                  className="w-full h-full object-cover"
-                />
-                {!modelsLoaded && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-background/80">
-                    <p className="text-sm text-muted-foreground">Loading face detection models...</p>
-                  </div>
-                )}
-              </div>
-              <div className="flex gap-2">
-                <Button
-                  onClick={handleFaceRegistration}
-                  disabled={!modelsLoaded || isDetecting}
-                  className="flex-1"
-                >
-                  {isDetecting ? "Detecting..." : "Register Face"}
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    stopCamera();
-                    setShowFaceRegistration(false);
-                    navigate("/dashboard");
-                  }}
-                >
-                  Skip
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
     </div>
   );
 }
