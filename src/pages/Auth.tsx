@@ -9,10 +9,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import arcLogo from "@/assets/arc-logo.png";
+import { FaceAuthModal } from "@/components/FaceAuthModal";
+import { Scan } from "lucide-react";
 
 export default function Auth() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
+  const [showFaceAuth, setShowFaceAuth] = useState(false);
 
   const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -170,8 +173,29 @@ export default function Auth() {
               </form>
             </TabsContent>
           </Tabs>
+
+          <div className="mt-4">
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-border" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+              </div>
+            </div>
+            <Button
+              variant="outline"
+              className="w-full mt-4 border-primary/30 hover:border-primary hover:bg-primary/5"
+              onClick={() => setShowFaceAuth(true)}
+            >
+              <Scan className="h-4 w-4 mr-2" />
+              Face Recognition
+            </Button>
+          </div>
         </CardContent>
       </Card>
+
+      <FaceAuthModal open={showFaceAuth} onOpenChange={setShowFaceAuth} />
     </div>
   );
 }

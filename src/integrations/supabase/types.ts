@@ -56,6 +56,96 @@ export type Database = {
           },
         ]
       }
+      device_fingerprints: {
+        Row: {
+          created_at: string | null
+          device_id: string
+          device_info: Json
+          id: string
+          last_used: string | null
+          trusted: boolean | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          device_id: string
+          device_info: Json
+          id?: string
+          last_used?: string | null
+          trusted?: boolean | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          device_id?: string
+          device_info?: Json
+          id?: string
+          last_used?: string | null
+          trusted?: boolean | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      face_recognition_data: {
+        Row: {
+          created_at: string | null
+          face_descriptor: Json
+          id: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          face_descriptor: Json
+          id?: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          face_descriptor?: Json
+          id?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      photo_gallery: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string
+          likes_count: number | null
+          tags: string[] | null
+          title: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url: string
+          likes_count?: number | null
+          tags?: string[] | null
+          title: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string
+          likes_count?: number | null
+          tags?: string[] | null
+          title?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -207,6 +297,9 @@ export type Database = {
       user_preferences: {
         Row: {
           accent_color: string
+          animation_enabled: boolean | null
+          font_size: string | null
+          layout_density: string | null
           notifications_enabled: boolean
           theme_mode: string
           updated_at: string
@@ -214,6 +307,9 @@ export type Database = {
         }
         Insert: {
           accent_color?: string
+          animation_enabled?: boolean | null
+          font_size?: string | null
+          layout_density?: string | null
           notifications_enabled?: boolean
           theme_mode?: string
           updated_at?: string
@@ -221,6 +317,9 @@ export type Database = {
         }
         Update: {
           accent_color?: string
+          animation_enabled?: boolean | null
+          font_size?: string | null
+          layout_density?: string | null
           notifications_enabled?: boolean
           theme_mode?: string
           updated_at?: string

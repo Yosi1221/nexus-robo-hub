@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, FolderKanban, Megaphone, LogOut, MessageCircle, Shield, Settings } from "lucide-react";
+import { LayoutDashboard, FolderKanban, Megaphone, LogOut, MessageCircle, Shield, Settings, Image, Trophy } from "lucide-react";
 import { toast } from "sonner";
 import type { User } from "@supabase/supabase-js";
 import arcLogo from "@/assets/arc-logo.png";
@@ -60,6 +60,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const navItems = [
     { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
     { title: "Projects", url: "/dashboard/projects", icon: FolderKanban },
+    { title: "Showcase", url: "/dashboard/showcase", icon: Trophy },
+    { title: "Gallery", url: "/dashboard/gallery", icon: Image },
     { title: "Announcements", url: "/dashboard/announcements", icon: Megaphone },
     { title: "AI Assistant", url: "/dashboard/ai-chat", icon: MessageCircle },
     { title: "Settings", url: "/dashboard/settings", icon: Settings },
