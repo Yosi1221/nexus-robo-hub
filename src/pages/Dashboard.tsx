@@ -3,6 +3,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FolderKanban, Users, Megaphone, TrendingUp } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
+import teamVexChampionship from "@/assets/team-vex-championship.jpg";
+import teamVexBooth from "@/assets/team-vex-booth.jpg";
+import teamAfricanRobotics from "@/assets/team-african-robotics.jpg";
+import teamRobot from "@/assets/team-robot.jpg";
+import teamChampionshipWinners from "@/assets/team-championship-winners.jpg";
+import teamOutdoorGroup from "@/assets/team-outdoor-group.jpg";
 
 export default function Dashboard() {
   const [stats, setStats] = useState({
@@ -47,6 +53,15 @@ export default function Dashboard() {
     });
   };
 
+  const teamPhotos = [
+    { src: teamVexChampionship, alt: "Team at VEX Robotics World Championship" },
+    { src: teamVexBooth, alt: "Team at VEX Competition Booth" },
+    { src: teamAfricanRobotics, alt: "African Robotics Championship Team" },
+    { src: teamRobot, alt: "Our Competition Robot" },
+    { src: teamChampionshipWinners, alt: "Championship Winners Ceremony" },
+    { src: teamOutdoorGroup, alt: "Team Group Photo" },
+  ];
+
   return (
     <DashboardLayout>
       <div className="space-y-6">
@@ -55,6 +70,32 @@ export default function Dashboard() {
             Dashboard
           </h1>
           <p className="text-muted-foreground">Welcome back to your robotics hub</p>
+        </div>
+
+        {/* Auto-Scrolling Photo Carousel */}
+        <div className="relative overflow-hidden rounded-xl border border-border bg-card/50 backdrop-blur">
+          <div className="flex animate-scroll">
+            {/* First set of images */}
+            {teamPhotos.map((photo, index) => (
+              <div key={`first-${index}`} className="flex-shrink-0 w-[400px] h-[250px] px-2">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="w-full h-full object-cover rounded-lg"
+                />
+              </div>
+            ))}
+            {/* Duplicate set for seamless loop */}
+            {teamPhotos.map((photo, index) => (
+              <div key={`second-${index}`} className="flex-shrink-0 w-[400px] h-[250px] px-2">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="w-full h-full object-cover rounded-lg"
+                />
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
