@@ -4,6 +4,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Navbar } from "@/components/Navbar";
 import { Cpu, Users, Rocket, Zap, Mail, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import heroImage from "@/assets/hero-robot.jpg";
+import teamAlphaLogo from "@/assets/team-alpha-logo.jpg";
+import ethioRoboticsLogo from "@/assets/ethio-robotics-logo.png";
+import astuLogo from "@/assets/astu-logo.png";
+import arcClubLogo from "@/assets/arc-club-logo.jpg";
 
 export default function Landing() {
   return (
@@ -197,6 +201,69 @@ export default function Landing() {
                 </div>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Partners Section */}
+      <section className="py-16 md:py-24 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+              Our{" "}
+              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                Partners
+              </span>
+            </h2>
+            <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+              Collaborating with leading organizations to advance robotics innovation
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 items-center">
+            {/* Team Alpha */}
+            <div className="group relative p-6 md:p-8 bg-card/50 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in">
+              <div className="relative w-full aspect-square flex items-center justify-center">
+                <img
+                  src={teamAlphaLogo}
+                  alt="Team Alpha"
+                  className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                />
+              </div>
+            </div>
+
+            {/* Ethio Robotics */}
+            <div className="group relative p-6 md:p-8 bg-card/50 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in [animation-delay:0.1s]">
+              <div className="relative w-full aspect-square flex items-center justify-center">
+                <img
+                  src={ethioRoboticsLogo}
+                  alt="Ethio Robotics"
+                  className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                />
+              </div>
+            </div>
+
+            {/* ASTU */}
+            <div className="group relative p-6 md:p-8 bg-card/50 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in [animation-delay:0.2s]">
+              <div className="relative w-full aspect-square flex items-center justify-center">
+                <img
+                  src={astuLogo}
+                  alt="Adama Science and Technology University"
+                  className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                />
+              </div>
+            </div>
+
+            {/* ARC Club */}
+            <div className="group relative p-6 md:p-8 bg-card/50 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in [animation-delay:0.3s]">
+              <div className="relative w-full aspect-square flex items-center justify-center">
+                <img
+                  src={arcClubLogo}
+                  alt="ARC Club"
+                  className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
