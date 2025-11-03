@@ -206,7 +206,7 @@ export default function Landing() {
       </section>
 
       {/* Partners Section */}
-      <section className="py-16 md:py-24 bg-muted/30">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-background via-background/50 to-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
@@ -222,45 +222,45 @@ export default function Landing() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 items-center">
             {/* Team Alpha */}
-            <div className="group relative p-6 md:p-8 bg-card/50 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in">
-              <div className="relative w-full aspect-square flex items-center justify-center">
+            <div className="group relative p-6 md:p-8 bg-background/80 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in">
+              <div className="relative w-full aspect-square flex items-center justify-center p-4">
                 <img
                   src={teamAlphaLogo}
                   alt="Team Alpha"
-                  className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                  className="w-full h-full object-contain transition-all duration-300 brightness-90 group-hover:brightness-110"
                 />
               </div>
             </div>
 
             {/* Ethio Robotics */}
-            <div className="group relative p-6 md:p-8 bg-card/50 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in [animation-delay:0.1s]">
-              <div className="relative w-full aspect-square flex items-center justify-center">
+            <div className="group relative p-6 md:p-8 bg-background/80 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in [animation-delay:0.1s]">
+              <div className="relative w-full aspect-square flex items-center justify-center p-4">
                 <img
                   src={ethioRoboticsLogo}
                   alt="Ethio Robotics"
-                  className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                  className="w-full h-full object-contain transition-all duration-300 brightness-90 group-hover:brightness-110"
                 />
               </div>
             </div>
 
             {/* ASTU */}
-            <div className="group relative p-6 md:p-8 bg-card/50 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in [animation-delay:0.2s]">
-              <div className="relative w-full aspect-square flex items-center justify-center">
+            <div className="group relative p-6 md:p-8 bg-background/80 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in [animation-delay:0.2s]">
+              <div className="relative w-full aspect-square flex items-center justify-center p-4">
                 <img
                   src={astuLogo}
                   alt="Adama Science and Technology University"
-                  className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                  className="w-full h-full object-contain transition-all duration-300 brightness-90 group-hover:brightness-110"
                 />
               </div>
             </div>
 
             {/* ARC Club */}
-            <div className="group relative p-6 md:p-8 bg-card/50 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in [animation-delay:0.3s]">
-              <div className="relative w-full aspect-square flex items-center justify-center">
+            <div className="group relative p-6 md:p-8 bg-background/80 backdrop-blur rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in [animation-delay:0.3s]">
+              <div className="relative w-full aspect-square flex items-center justify-center p-4">
                 <img
                   src={arcClubLogo}
                   alt="ARC Club"
-                  className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                  className="w-full h-full object-contain transition-all duration-300 brightness-90 group-hover:brightness-110"
                 />
               </div>
             </div>
