@@ -64,121 +64,121 @@ export default function Dashboard() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <div className="space-y-4 sm:space-y-6 w-full">
         <div>
-          <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
             Dashboard
           </h1>
-          <p className="text-muted-foreground">Welcome back to your robotics hub</p>
+          <p className="text-sm sm:text-base text-muted-foreground">Welcome back to your robotics hub</p>
         </div>
 
         {/* Auto-Scrolling Photo Carousel */}
-        <div className="relative overflow-hidden rounded-xl border border-border bg-card/50 backdrop-blur">
+        <div className="relative overflow-hidden rounded-lg md:rounded-xl border border-border bg-card/50 backdrop-blur">
           <div className="flex animate-scroll">
             {/* First set of images */}
             {teamPhotos.map((photo, index) => (
-              <div key={`first-${index}`} className="flex-shrink-0 w-[400px] h-[250px] px-2">
+              <div key={`first-${index}`} className="flex-shrink-0 w-[280px] sm:w-[320px] md:w-[400px] h-[180px] sm:h-[200px] md:h-[250px] px-1 sm:px-2">
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  className="w-full h-full object-cover rounded-lg"
+                  className="w-full h-full object-cover rounded-md md:rounded-lg"
                 />
               </div>
             ))}
             {/* Duplicate set for seamless loop */}
             {teamPhotos.map((photo, index) => (
-              <div key={`second-${index}`} className="flex-shrink-0 w-[400px] h-[250px] px-2">
+              <div key={`second-${index}`} className="flex-shrink-0 w-[280px] sm:w-[320px] md:w-[400px] h-[180px] sm:h-[200px] md:h-[250px] px-1 sm:px-2">
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  className="w-full h-full object-cover rounded-lg"
+                  className="w-full h-full object-cover rounded-md md:rounded-lg"
                 />
               </div>
             ))}
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:gap-4 md:gap-6 grid-cols-2 lg:grid-cols-4">
           <Card className="bg-card/50 backdrop-blur border-primary/30 hover:border-primary/50 transition-all">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Projects</CardTitle>
-              <FolderKanban className="h-4 w-4 text-primary" />
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 sm:pb-2">
+              <CardTitle className="text-xs sm:text-sm font-medium">Total Projects</CardTitle>
+              <FolderKanban className="h-3 w-3 sm:h-4 sm:w-4 text-primary" />
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{stats.projects}</div>
-              <p className="text-xs text-muted-foreground">Active robotics projects</p>
+            <CardContent className="pt-1">
+              <div className="text-xl sm:text-2xl font-bold">{stats.projects}</div>
+              <p className="text-[10px] sm:text-xs text-muted-foreground">Active projects</p>
             </CardContent>
           </Card>
 
           <Card className="bg-card/50 backdrop-blur border-accent/30 hover:border-accent/50 transition-all">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Club Members</CardTitle>
-              <Users className="h-4 w-4 text-accent" />
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 sm:pb-2">
+              <CardTitle className="text-xs sm:text-sm font-medium">Members</CardTitle>
+              <Users className="h-3 w-3 sm:h-4 sm:w-4 text-accent" />
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{stats.members}</div>
-              <p className="text-xs text-muted-foreground">Registered innovators</p>
+            <CardContent className="pt-1">
+              <div className="text-xl sm:text-2xl font-bold">{stats.members}</div>
+              <p className="text-[10px] sm:text-xs text-muted-foreground">Innovators</p>
             </CardContent>
           </Card>
 
           <Card className="bg-card/50 backdrop-blur border-primary/30 hover:border-primary/50 transition-all">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Announcements</CardTitle>
-              <Megaphone className="h-4 w-4 text-primary" />
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 sm:pb-2">
+              <CardTitle className="text-xs sm:text-sm font-medium">Updates</CardTitle>
+              <Megaphone className="h-3 w-3 sm:h-4 sm:w-4 text-primary" />
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{stats.announcements}</div>
-              <p className="text-xs text-muted-foreground">Recent updates</p>
+            <CardContent className="pt-1">
+              <div className="text-xl sm:text-2xl font-bold">{stats.announcements}</div>
+              <p className="text-[10px] sm:text-xs text-muted-foreground">Recent news</p>
             </CardContent>
           </Card>
 
           <Card className="bg-card/50 backdrop-blur border-accent/30 hover:border-accent/50 transition-all">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Growth</CardTitle>
-              <TrendingUp className="h-4 w-4 text-accent" />
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 sm:pb-2">
+              <CardTitle className="text-xs sm:text-sm font-medium">Growth</CardTitle>
+              <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 text-accent" />
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">+12%</div>
-              <p className="text-xs text-muted-foreground">From last month</p>
+            <CardContent className="pt-1">
+              <div className="text-xl sm:text-2xl font-bold">+12%</div>
+              <p className="text-[10px] sm:text-xs text-muted-foreground">Last month</p>
             </CardContent>
           </Card>
         </div>
 
         <Card className="bg-card/50 backdrop-blur border-border">
-          <CardHeader>
-            <CardTitle>Quick Start Guide</CardTitle>
-            <CardDescription>Get started with RoboClub platform</CardDescription>
+          <CardHeader className="pb-3 sm:pb-6">
+            <CardTitle className="text-base sm:text-lg md:text-xl">Quick Start Guide</CardTitle>
+            <CardDescription className="text-xs sm:text-sm">Get started with RoboClub platform</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <FolderKanban className="h-5 w-5 text-primary" />
+          <CardContent className="space-y-3 sm:space-y-4">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="p-1.5 sm:p-2 bg-primary/10 rounded-lg shrink-0">
+                <FolderKanban className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
               </div>
               <div>
-                <h3 className="font-semibold mb-1">Explore Projects</h3>
-                <p className="text-sm text-muted-foreground">
+                <h3 className="text-sm sm:text-base font-semibold mb-0.5 sm:mb-1">Explore Projects</h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   Browse active robotics projects and join teams working on exciting innovations
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-accent/10 rounded-lg">
-                <Megaphone className="h-5 w-5 text-accent" />
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="p-1.5 sm:p-2 bg-accent/10 rounded-lg shrink-0">
+                <Megaphone className="h-4 w-4 sm:h-5 sm:w-5 text-accent" />
               </div>
               <div>
-                <h3 className="font-semibold mb-1">Stay Updated</h3>
-                <p className="text-sm text-muted-foreground">
+                <h3 className="text-sm sm:text-base font-semibold mb-0.5 sm:mb-1">Stay Updated</h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   Check announcements for upcoming events, workshops, and competitions
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <Users className="h-5 w-5 text-primary" />
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="p-1.5 sm:p-2 bg-primary/10 rounded-lg shrink-0">
+                <Users className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
               </div>
               <div>
-                <h3 className="font-semibold mb-1">Connect with Members</h3>
-                <p className="text-sm text-muted-foreground">
+                <h3 className="text-sm sm:text-base font-semibold mb-0.5 sm:mb-1">Connect with Members</h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   Network with fellow robotics enthusiasts and industry professionals
                 </p>
               </div>
